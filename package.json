@@ -1,0 +1,56 @@
+{
+  "name": "modern-planner",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A modern calendar-based planner desktop app",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "test-electron": "electron test-electron.js",
+    "test-storage": "node test-storage.js",
+    "dist": "npm run build && electron-builder",
+    "pack": "npm run build && electron-builder --dir"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^8.2.2",
+    "electron": "^37.2.4",
+    "electron-builder": "^24.13.3",
+    "vite": "^7.0.4",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "electron-store": "^10.1.0",
+    "html2pdf.js": "^0.10.3",
+    "react": "^19.1.0",
+    "react-calendar": "^6.0.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.7.1"
+  },
+  "build": {
+    "appId": "com.modernplanner.app",
+    "productName": "ModernPlanner",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
