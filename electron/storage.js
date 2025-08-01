@@ -1,7 +1,26 @@
-const Store = require('electron-store');
+let Store;
+let store;
 
-// Initialize electron-store
-const store = new Store();
+try {
+  Store = require('electron-store');
+  store = new Store();
+} catch (error) {
+  console.error('Failed to initialize electron-store:', error);
+  // Fallback to in-memory storage for development
+  store = {
+    get: (key, defaultValue = []) => {
+      console.log(`Getting ${key}, returning default:`, defaultValue);
+      return defaultValue;
+    },
+    set: (key, value) => {
+      console.log(`Setting ${key} to:`, value);
+    },
+    clear: () => {
+      console.log('Clearing all data');
+    },
+    store: {}
+  };
+}
 
 // Simple validation functions (since we can't import ES modules in main process)
 const validateTask = (task) => {

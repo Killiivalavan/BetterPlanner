@@ -1,6 +1,6 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
-const isDev = process.env.NODE_ENV === 'development';
+const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
 // Import IPC handlers
 require('./ipc-handlers');
@@ -31,7 +31,16 @@ function createWindow() {
     mainWindow.webContents.openDevTools();
   } else {
     // In production, load the built files
-    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+    const distPath = path.join(__dirname, '../dist/index.html');
+    const fs = require('fs');
+    
+    if (fs.existsSync(distPath)) {
+      mainWindow.loadFile(distPath);
+    } else {
+      // If dist doesn't exist, show an error or load a fallback
+      console.warn('Production build not found. Please run "npm run build" first.');
+      mainWindow.loadURL('data:text/html,<html><body><h1>Build Required</h1><p>Please run "npm run build" to create the production build.</p></body></html>');
+    }
   }
   
   // For testing, you can temporarily load the test file:
